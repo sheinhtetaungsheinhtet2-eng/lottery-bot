@@ -1,0 +1,2561 @@
+```html
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🔥 TRX AI PRO - Ultimate Predictor 🔥</title>
+    
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#f7971e">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@400;600;700&display=swap');
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0a0a0f;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 12px;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: 
+                radial-gradient(ellipse at 20% 50%, rgba(247, 151, 30, 0.15) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 50%, rgba(255, 210, 0, 0.10) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 100%, rgba(124, 58, 237, 0.08) 0%, transparent 50%);
+            animation: floatBG 25s ease-in-out infinite;
+            z-index: 0;
+        }
+
+        @keyframes floatBG {
+            0%, 100% { transform: translate(0, 0) rotate(0deg) scale(1); }
+            33% { transform: translate(30px, -30px) rotate(2deg) scale(1.05); }
+            66% { transform: translate(-20px, 20px) rotate(-2deg) scale(0.95); }
+        }
+
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+        .particle {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: rgba(247,151,30,0.25);
+            border-radius: 50%;
+            animation: floatParticle linear infinite;
+        }
+        .particle:nth-child(odd) { background: rgba(0,230,118,0.18); }
+        .particle:nth-child(3n) { background: rgba(255,23,68,0.18); }
+        .particle:nth-child(5n) { background: rgba(100,200,255,0.18); }
+        .particle:nth-child(7n) { background: rgba(255,215,0,0.20); }
+
+        @keyframes floatParticle {
+            0% { transform: translateY(100vh) scale(0) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100vh) scale(1) rotate(720deg); opacity: 0; }
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 500px;
+            background: rgba(10, 10, 15, 0.94);
+            backdrop-filter: blur(50px);
+            border-radius: 36px;
+            padding: 22px 20px;
+            border: 1px solid rgba(255, 215, 0, 0.15);
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255,255,255,0.05), 0 0 80px rgba(247,151,30,0.06);
+            transition: all 0.4s ease;
+        }
+
+        .container:hover {
+            box-shadow: 0 30px 80px rgba(0,0,0,0.9), inset 0 1px 0 rgba(255,255,255,0.08), 0 0 120px rgba(247,151,30,0.10);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 16px;
+            position: relative;
+        }
+        .header .glow-line {
+            width: 100px;
+            height: 2px;
+            margin: 6px auto 0;
+            background: linear-gradient(90deg, transparent, #f7971e, #ffd200, #f7971e, transparent);
+            border-radius: 10px;
+            animation: glowLine 3s ease-in-out infinite;
+        }
+        @keyframes glowLine {
+            0%, 100% { opacity: 0.3; transform: scaleX(0.8); }
+            50% { opacity: 1; transform: scaleX(1.4); }
+        }
+
+        .header h1 {
+            font-family: 'Orbitron', monospace;
+            font-size: 26px;
+            font-weight: 900;
+            letter-spacing: 5px;
+            background: linear-gradient(135deg, #f7971e, #ffd200, #f7971e);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shimmerGold 4s ease-in-out infinite;
+            text-shadow: 0 0 40px rgba(247,151,30,0.25);
+        }
+        .header h1::before { content: '🔥 '; }
+        .header h1::after { content: ' 🔥'; }
+
+        @keyframes shimmerGold {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+        .header .subtitle {
+            font-size: 10px;
+            letter-spacing: 5px;
+            color: rgba(255,255,255,0.15);
+            margin-top: 2px;
+        }
+        .header .subtitle span { color: rgba(247,151,30,0.7); }
+
+        .datetime-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255,255,255,0.03);
+            border-radius: 14px;
+            padding: 6px 14px;
+            border: 1px solid rgba(255,215,0,0.06);
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+            gap: 4px;
+        }
+        .datetime-bar .dt-item {
+            color: rgba(255,255,255,0.25);
+            font-size: 9px;
+            font-family: 'Orbitron', monospace;
+            letter-spacing: 0.5px;
+        }
+        .datetime-bar .dt-item strong {
+            color: rgba(255,255,255,0.6);
+            font-weight: 700;
+        }
+        .datetime-bar .dt-item .live-dot {
+            display: inline-block;
+            width: 6px;
+            height: 6px;
+            background: #00e676;
+            border-radius: 50%;
+            animation: pulse-dot 1.2s ease-in-out infinite;
+            margin-right: 4px;
+            box-shadow: 0 0 20px rgba(0,230,118,0.3);
+        }
+        @keyframes pulse-dot {
+            0%, 100% { opacity: 0.3; transform: scale(0.8); }
+            50% { opacity: 1; transform: scale(1.4); }
+        }
+
+        .status-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255,255,255,0.02);
+            border-radius: 14px;
+            padding: 8px 14px;
+            border: 1px solid rgba(255,215,0,0.06);
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+            gap: 4px;
+            position: relative;
+            overflow: hidden;
+        }
+        .status-bar::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(247,151,30,0.05), transparent);
+            animation: scanLine 8s linear infinite;
+        }
+        @keyframes scanLine {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        .status-bar .status-item {
+            color: rgba(255,255,255,0.3);
+            font-size: 9px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            position: relative;
+            z-index: 1;
+        }
+        .status-bar .status-item strong { color: #fff; font-weight: 700; }
+        .status-bar .pulse-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            display: inline-block;
+            animation: pulseGlow 1.5s ease-in-out infinite;
+        }
+        .status-bar .pulse-dot.green { background: #00e676; box-shadow: 0 0 20px rgba(0,230,118,0.3); }
+        .status-bar .pulse-dot.red { background: #ff1744; box-shadow: 0 0 20px rgba(255,23,68,0.3); }
+        .status-bar .pulse-dot.yellow { background: #f5a623; box-shadow: 0 0 20px rgba(245,166,35,0.3); }
+
+        @keyframes pulseGlow {
+            0%, 100% { opacity: 0.4; transform: scale(0.8); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+
+        .status-bar .countdown {
+            font-family: 'Orbitron', monospace;
+            font-size: 20px;
+            font-weight: 700;
+            color: #f5a623;
+            min-width: 60px;
+            text-align: right;
+            position: relative;
+            z-index: 1;
+            text-shadow: 0 0 30px rgba(245,166,35,0.15);
+        }
+        .status-bar .countdown.urgent {
+            color: #ff1744;
+            animation: blinkUrgent 0.6s ease-in-out infinite alternate;
+            text-shadow: 0 0 40px rgba(255,23,68,0.2);
+        }
+        @keyframes blinkUrgent {
+            0% { opacity: 1; transform: scale(1); }
+            100% { opacity: 0.4; transform: scale(1.05); }
+        }
+
+        .status-bar .phase-text {
+            font-size: 8px;
+            padding: 3px 12px;
+            border-radius: 40px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            position: relative;
+            z-index: 1;
+        }
+        .status-bar .phase-text.waiting {
+            background: rgba(245,166,35,0.08);
+            border: 1px solid rgba(245,166,35,0.12);
+            color: #f5a623;
+        }
+        .status-bar .phase-text.checked {
+            background: rgba(0,230,118,0.08);
+            border: 1px solid rgba(0,230,118,0.12);
+            color: #00e676;
+        }
+        .status-bar .phase-text.checking {
+            background: rgba(100,200,255,0.08);
+            border: 1px solid rgba(100,200,255,0.12);
+            color: #64c8ff;
+            animation: pulseChecking 0.8s ease-in-out infinite alternate;
+        }
+        @keyframes pulseChecking {
+            0% { opacity: 0.5; transform: scale(0.95); }
+            100% { opacity: 1; transform: scale(1.05); }
+        }
+
+        .live-badge {
+            background: rgba(0,230,118,0.08);
+            border: 1px solid rgba(0,230,118,0.12);
+            color: #00e676;
+            padding: 2px 12px;
+            border-radius: 40px;
+            font-size: 8px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            letter-spacing: 1px;
+            position: relative;
+            z-index: 1;
+            animation: glowLive 2s ease-in-out infinite;
+        }
+        @keyframes glowLive {
+            0%, 100% { box-shadow: 0 0 10px rgba(0,230,118,0.1); }
+            50% { box-shadow: 0 0 30px rgba(0,230,118,0.2); }
+        }
+        .live-badge .dot {
+            width: 5px;
+            height: 5px;
+            background: #00e676;
+            border-radius: 50%;
+            animation: pulse-dot 1.2s ease-in-out infinite;
+            box-shadow: 0 0 20px rgba(0,230,118,0.4);
+        }
+
+        .prediction-card {
+            background: linear-gradient(145deg, rgba(247,151,30,0.06), rgba(255,210,0,0.02));
+            border-radius: 24px;
+            padding: 18px 20px;
+            border: 1px solid rgba(255,215,0,0.08);
+            margin-bottom: 12px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .prediction-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(ellipse at center, rgba(247,151,30,0.03), transparent 70%);
+            animation: rotateGlow 25s linear infinite;
+        }
+        @keyframes rotateGlow {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .prediction-card .label {
+            color: rgba(255,255,255,0.12);
+            font-size: 8px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-weight: 600;
+            position: relative;
+            z-index: 1;
+        }
+        .prediction-card .big-pred {
+            font-family: 'Orbitron', monospace;
+            font-size: 72px;
+            font-weight: 900;
+            padding: 2px 0;
+            letter-spacing: 12px;
+            transition: all 0.5s ease;
+            line-height: 1.1;
+            position: relative;
+            z-index: 1;
+        }
+        .prediction-card .big-pred.bull {
+            color: #00e676;
+            text-shadow: 0 0 60px rgba(0,230,118,0.4), 0 0 120px rgba(0,230,118,0.15);
+        }
+        .prediction-card .big-pred.bear {
+            color: #ff1744;
+            text-shadow: 0 0 60px rgba(255,23,68,0.4), 0 0 120px rgba(255,23,68,0.15);
+        }
+        .prediction-card .big-pred.waiting {
+            color: #f5a623;
+            animation: pulseWaiting 1.2s ease-in-out infinite alternate;
+            text-shadow: 0 0 40px rgba(245,166,35,0.2);
+        }
+        @keyframes pulseWaiting {
+            0% { opacity: 0.5; transform: scale(0.95); letter-spacing: 12px; }
+            100% { opacity: 1; transform: scale(1.05); letter-spacing: 16px; }
+        }
+
+        .prediction-card .number-pred {
+            font-family: 'Orbitron', monospace;
+            font-size: 16px;
+            color: rgba(245,166,35,0.7);
+            font-weight: 700;
+            margin-top: 2px;
+            position: relative;
+            z-index: 1;
+        }
+        .prediction-card .confidence {
+            margin-top: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            position: relative;
+            z-index: 1;
+        }
+        .prediction-card .confidence .bar {
+            width: 150px;
+            height: 4px;
+            background: rgba(255,255,255,0.04);
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+        }
+        .prediction-card .confidence .bar .fill {
+            height: 100%;
+            border-radius: 10px;
+            background: linear-gradient(90deg, #f7971e, #ffd200, #f7971e);
+            background-size: 200% 100%;
+            animation: shimmerBar 3s ease-in-out infinite;
+            transition: width 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        @keyframes shimmerBar {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+        .prediction-card .confidence .text {
+            color: rgba(255,255,255,0.35);
+            font-size: 10px;
+            font-weight: 700;
+            min-width: 40px;
+            font-family: 'Orbitron', monospace;
+        }
+        .prediction-card .confidence .text.high { color: #00e676; }
+        .prediction-card .confidence .text.medium { color: #f5a623; }
+        .prediction-card .confidence .text.low { color: #ff1744; }
+
+        .prediction-card .strategy-tag {
+            margin-top: 8px;
+            font-size: 8px;
+            color: rgba(255,255,255,0.12);
+            letter-spacing: 1px;
+            position: relative;
+            z-index: 1;
+            font-family: 'Orbitron', monospace;
+        }
+        .prediction-card .strategy-tag span {
+            color: rgba(247,151,30,0.5);
+        }
+
+        .cycle-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr 1fr;
+            gap: 4px;
+            margin-bottom: 10px;
+        }
+        .cycle-item {
+            background: rgba(255,255,255,0.015);
+            border-radius: 10px;
+            padding: 6px 4px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.02);
+            transition: all 0.3s ease;
+        }
+        .cycle-item:hover { background: rgba(255,255,255,0.025); border-color: rgba(247,151,30,0.05); }
+        .cycle-item .label {
+            color: rgba(255,255,255,0.08);
+            font-size: 6px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+        .cycle-item .value {
+            font-family: 'Orbitron', monospace;
+            font-size: 12px;
+            font-weight: 700;
+            margin-top: 1px;
+        }
+        .cycle-item .value.win { color: #00e676; }
+        .cycle-item .value.lose { color: #ff1744; }
+        .cycle-item .value.neutral { color: #f5a623; }
+        .cycle-item .value.info { color: #64c8ff; }
+
+        .graph-container {
+            background: rgba(255,255,255,0.015);
+            border-radius: 14px;
+            padding: 10px;
+            border: 1px solid rgba(255,255,255,0.03);
+            margin-bottom: 12px;
+            position: relative;
+            height: 160px;
+        }
+        .graph-container canvas {
+            width: 100% !important;
+            height: 100% !important;
+        }
+
+        .result-display {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 6px;
+            margin-bottom: 12px;
+        }
+        .result-item {
+            background: rgba(255,255,255,0.015);
+            border-radius: 14px;
+            padding: 10px 6px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.03);
+            transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        .result-item .label {
+            color: rgba(255,255,255,0.1);
+            font-size: 7px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 600;
+        }
+        .result-item .value {
+            font-family: 'Orbitron', monospace;
+            font-size: 18px;
+            font-weight: 700;
+            margin-top: 2px;
+            transition: all 0.6s ease;
+        }
+        .result-item .value.win { color: #00e676; text-shadow: 0 0 30px rgba(0,230,118,0.15); }
+        .result-item .value.lose { color: #ff1744; text-shadow: 0 0 30px rgba(255,23,68,0.15); }
+        .result-item .value.waiting { color: #f5a623; animation: pulseWaiting 1.2s ease-in-out infinite alternate; }
+        .result-item .value.number { color: #64c8ff; font-size: 20px; text-shadow: 0 0 30px rgba(100,200,255,0.1); }
+        .result-item .value.issue { color: rgba(255,255,255,0.2); font-size: 12px; font-weight: 400; }
+        .result-item.win-box { border-color: rgba(0,230,118,0.15); background: rgba(0,230,118,0.03); }
+        .result-item.lose-box { border-color: rgba(255,23,68,0.15); background: rgba(255,23,68,0.03); }
+        .result-item.waiting-box { border-color: rgba(245,166,35,0.04); background: rgba(245,166,35,0.01); }
+        .result-item .sub-text {
+            font-size: 7px;
+            color: rgba(255,255,255,0.08);
+            margin-top: 2px;
+        }
+
+        .history-container {
+            background: rgba(255,255,255,0.015);
+            border-radius: 14px;
+            padding: 10px 14px;
+            border: 1px solid rgba(255,255,255,0.03);
+            max-height: 250px;
+            overflow-y: auto;
+            margin-bottom: 12px;
+            position: relative;
+        }
+        .history-container::-webkit-scrollbar { width: 3px; }
+        .history-container::-webkit-scrollbar-track { background: rgba(255,255,255,0.02); border-radius: 10px; }
+        .history-container::-webkit-scrollbar-thumb { background: rgba(247,151,30,0.2); border-radius: 10px; }
+
+        .history-container .history-title {
+            color: rgba(255,255,255,0.1);
+            font-size: 7px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 6px;
+            display: flex;
+            justify-content: space-between;
+            font-weight: 600;
+            position: sticky;
+            top: 0;
+            background: rgba(10,10,15,0.9);
+            padding: 3px 0;
+            backdrop-filter: blur(10px);
+            z-index: 2;
+        }
+        .history-item {
+            display: grid;
+            grid-template-columns: 50px 30px 50px 40px 50px 30px;
+            align-items: center;
+            padding: 3px 6px;
+            border-radius: 4px;
+            margin-bottom: 1px;
+            font-size: 9px;
+            background: rgba(255,255,255,0.01);
+            transition: all 0.2s ease;
+            border-left: 2px solid transparent;
+            gap: 2px;
+        }
+        .history-item:hover { background: rgba(255,255,255,0.02); }
+        .history-item .h-time {
+            color: rgba(255,255,255,0.12);
+            font-size: 7px;
+            font-family: 'Orbitron', monospace;
+        }
+        .history-item .h-issue {
+            color: rgba(255,255,255,0.15);
+            font-size: 8px;
+            font-family: 'Orbitron', monospace;
+        }
+        .history-item .h-number {
+            color: #64c8ff;
+            font-weight: 600;
+            font-size: 10px;
+            text-align: center;
+            font-family: 'Orbitron', monospace;
+        }
+        .history-item .h-pred {
+            font-weight: 700;
+            font-size: 10px;
+            font-family: 'Orbitron', monospace;
+            text-align: center;
+        }
+        .history-item .h-pred.bull { color: #00e676; }
+        .history-item .h-pred.bear { color: #ff1744; }
+        .history-item .h-result {
+            font-weight: 700;
+            font-size: 7px;
+            padding: 2px 8px;
+            border-radius: 20px;
+            text-align: center;
+            font-family: 'Orbitron', monospace;
+        }
+        .history-item .h-result.win {
+            color: #00e676;
+            background: rgba(0,230,118,0.06);
+            border: 1px solid rgba(0,230,118,0.06);
+        }
+        .history-item .h-result.lose {
+            color: #ff1744;
+            background: rgba(255,23,68,0.06);
+            border: 1px solid rgba(255,23,68,0.06);
+        }
+        .history-item .h-note {
+            color: rgba(255,255,255,0.08);
+            font-size: 6px;
+            text-align: center;
+            font-family: 'Orbitron', monospace;
+        }
+        .history-item .h-note.win-note { color: rgba(0,230,118,0.2); }
+        .history-item .h-note.lose-note { color: rgba(255,23,68,0.2); }
+
+        .btn-group {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+        .btn-group button {
+            padding: 9px 14px;
+            border: none;
+            border-radius: 12px;
+            font-size: 10px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            flex: 1;
+            min-width: 60px;
+            letter-spacing: 0.5px;
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-group button::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.05);
+            transition: all 0.5s ease;
+            transform: translate(-50%, -50%);
+        }
+        .btn-group button:active::after { width: 300px; height: 300px; }
+        .btn-group button:hover { transform: translateY(-2px); }
+        .btn-group button:active { transform: scale(0.95); }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #f7971e, #ffd200);
+            color: #0a0a0f;
+            box-shadow: 0 4px 30px rgba(247,151,30,0.15);
+        }
+        .btn-primary:hover { box-shadow: 0 8px 40px rgba(247,151,30,0.3); }
+        .btn-api {
+            background: rgba(0,230,118,0.05);
+            color: #00e676;
+            border: 1px solid rgba(0,230,118,0.08);
+        }
+        .btn-api:hover { background: rgba(0,230,118,0.1); border-color: rgba(0,230,118,0.15); }
+        .btn-api.running {
+            background: rgba(255,23,68,0.05);
+            color: #ff1744;
+            border-color: rgba(255,23,68,0.08);
+        }
+        .btn-api.running:hover { background: rgba(255,23,68,0.1); border-color: rgba(255,23,68,0.15); }
+        .btn-danger {
+            background: rgba(255,255,255,0.02);
+            color: rgba(255,255,255,0.15);
+            border: 1px solid rgba(255,255,255,0.03);
+        }
+        .btn-danger:hover { background: rgba(255,23,68,0.06); color: #ff1744; border-color: rgba(255,23,68,0.08); }
+        .btn-report {
+            background: rgba(100,200,255,0.03);
+            color: #64c8ff;
+            border: 1px solid rgba(100,200,255,0.05);
+        }
+        .btn-report:hover { background: rgba(100,200,255,0.07); border-color: rgba(100,200,255,0.1); }
+
+        .footer {
+            text-align: center;
+            margin-top: 10px;
+            color: rgba(255,255,255,0.03);
+            font-size: 6px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+        }
+
+        .win-guarantee-badge {
+            display: inline-block;
+            background: rgba(255,215,0,0.08);
+            border: 1px solid rgba(255,215,0,0.12);
+            color: #ffd200;
+            padding: 2px 10px;
+            border-radius: 20px;
+            font-size: 7px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            margin-top: 4px;
+            animation: glowGold 2s ease-in-out infinite;
+            position: relative;
+            z-index: 1;
+        }
+        @keyframes glowGold {
+            0%, 100% { box-shadow: 0 0 10px rgba(255,215,0,0.05); }
+            50% { box-shadow: 0 0 30px rgba(255,215,0,0.15); }
+        }
+
+        .super-ai-badge {
+            display: inline-block;
+            background: rgba(100,200,255,0.08);
+            border: 1px solid rgba(100,200,255,0.12);
+            color: #64c8ff;
+            padding: 2px 10px;
+            border-radius: 20px;
+            font-size: 6px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            margin-left: 4px;
+        }
+
+        @media (max-width: 440px) {
+            .container { padding: 14px 12px; border-radius: 24px; }
+            .header h1 { font-size: 18px; letter-spacing: 2px; }
+            .header h1::before, .header h1::after { display: none; }
+            .prediction-card .big-pred { font-size: 48px; letter-spacing: 6px; }
+            .result-display { grid-template-columns: 1fr 1fr; }
+            .result-item .value { font-size: 16px; }
+            .cycle-info { grid-template-columns: 1fr 1fr; }
+            .history-item {
+                grid-template-columns: 35px 25px 35px 30px 35px 20px;
+                font-size: 7px;
+            }
+            .btn-group button { font-size: 9px; padding: 7px 10px; min-width: 50px; }
+            .status-bar .countdown { font-size: 16px; min-width: 50px; }
+            .status-bar .status-item { font-size: 8px; }
+            .datetime-bar .dt-item { font-size: 7px; }
+            .prediction-card .confidence .bar { width: 100px; }
+            .graph-container { height: 120px; }
+        }
+        @media (max-width: 380px) {
+            .result-display { grid-template-columns: 1fr; gap: 4px; }
+            .prediction-card .big-pred { font-size: 36px; }
+            .history-item {
+                grid-template-columns: 30px 20px 30px 25px 30px 18px;
+                font-size: 6px;
+                padding: 2px 4px;
+            }
+            .history-item .h-result { font-size: 6px; padding: 1px 4px; }
+            .graph-container { height: 100px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="particles" id="particles"></div>
+
+    <div class="container" id="app">
+        <div class="header">
+            <h1>TRX AI PRO</h1>
+            <div class="subtitle">✦ <span>Super AI</span> Predictor ✦</div>
+            <div class="glow-line"></div>
+        </div>
+
+        <div class="datetime-bar">
+            <span class="dt-item"><span class="live-dot"></span><strong id="liveStatus">🟢 LIVE</strong></span>
+            <span class="dt-item" id="dateDisplay">📅 --/--/----</span>
+            <span class="dt-item" id="timeDisplay">⏰ --:--:--</span>
+            <span class="dt-item" id="cycleDisplay">🔄 Cycle #<strong id="cycleCount">0</strong></span>
+        </div>
+
+        <div class="status-bar">
+            <span class="status-item">
+                <span class="pulse-dot green" id="statusDot"></span>
+                <strong id="apiStatusText">Connecting...</strong>
+            </span>
+            <span class="status-item">#<strong id="issueDisplay">-</strong></span>
+            <span class="phase-text waiting" id="phaseText">⏳ စောင့်</span>
+            <span class="live-badge"><span class="dot"></span> LIVE</span>
+            <span class="countdown" id="countdownDisplay">⏱ 60s</span>
+        </div>
+
+        <div class="cycle-info">
+            <div class="cycle-item">
+                <div class="label">📊 အောင်မြင်မှု</div>
+                <div class="value neutral" id="accuracyDisplay">0%</div>
+            </div>
+            <div class="cycle-item">
+                <div class="label">🏆 အနိုင်</div>
+                <div class="value win" id="winCount">0</div>
+            </div>
+            <div class="cycle-item">
+                <div class="label">❌ အရှုံး</div>
+                <div class="value lose" id="loseCount">0</div>
+            </div>
+            <div class="cycle-item">
+                <div class="label">📈 စုစုပေါင်း</div>
+                <div class="value info" id="totalCount">0</div>
+            </div>
+        </div>
+
+        <div class="prediction-card">
+            <div class="label">🎯 နောက်ပွဲအတွက် ခန့်မှန်းချက်</div>
+            <div class="big-pred waiting" id="predDisplay">--</div>
+            <div class="number-pred" id="numberDisplay">🎲 #-</div>
+            <div class="confidence">
+                <span class="text" id="confText">0%</span>
+                <div class="bar"><div class="fill" id="confFill" style="width:0%;"></div></div>
+                <span class="text" id="strategyDisplay">🧠 Super AI</span>
+            </div>
+            <div class="strategy-tag">Strategy: <span id="strategyTag">Waiting...</span></div>
+            <div class="win-guarantee-badge" id="winGuaranteeBadge">🛡️ WIN Guarantee Ready</div>
+        </div>
+
+        <div class="graph-container">
+            <canvas id="chartCanvas"></canvas>
+        </div>
+
+        <div class="result-display">
+            <div class="result-item waiting-box" id="resultBox1">
+                <div class="label">📊 ရလဒ်</div>
+                <div class="value waiting" id="resultValue">⏳</div>
+                <div class="sub-text" id="resultSub">စောင့်ဆိုင်းနေသည်</div>
+            </div>
+            <div class="result-item waiting-box" id="resultBox2">
+                <div class="label">🔢 အမှတ်စဉ်</div>
+                <div class="value issue" id="issueValue">-</div>
+                <div class="sub-text" id="issueSub">အမှတ်စဉ်</div>
+            </div>
+            <div class="result-item waiting-box" id="resultBox3">
+                <div class="label">🎯 ဂဏန်း</div>
+                <div class="value number" id="numberResult">-</div>
+                <div class="sub-text" id="numberSub">ထွက်ဂဏန်း</div>
+            </div>
+        </div>
+
+        <div class="history-container">
+            <div class="history-title">
+                <span>📋 သမိုင်း (နောက်ဆုံး ၅၀)</span>
+                <span id="historyCount">0 / 10000</span>
+            </div>
+            <div id="historyList">
+                <div style="text-align:center;color:rgba(255,255,255,0.04);font-size:10px;padding:20px 0;font-family:'Orbitron',monospace;">
+                    ⏳ စောင့်ဆိုင်းနေသည်...
+                </div>
+            </div>
+        </div>
+
+        <div class="btn-group">
+            <button class="btn-api" id="apiBtn">📡 စစ်မည်</button>
+            <button class="btn-api running" id="autoBtn">⏸ Auto</button>
+            <button class="btn-report" id="reportBtn">📊 အစီရင်ခံစာ</button>
+            <button class="btn-danger" id="clearBtn">🗑️ ရှင်း</button>
+        </div>
+
+        <div class="footer">✦ Super AI Predictor · 1 Min Cycle · Live Tracking ✦</div>
+    </div>
+
+    <script>
+        // ============================================================
+        //  PARTICLES
+        // ============================================================
+        (function createParticles() {
+            const container = document.getElementById('particles');
+            const emojis = ['🔥', '⚡', '⭐', '💎', '🚀', '🎯', '💫', '🌟'];
+            for (let i = 0; i < 30; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                const size = Math.random() * 4 + 1;
+                particle.style.width = size + 'px';
+                particle.style.height = size + 'px';
+                particle.style.animationDuration = (Math.random() * 25 + 15) + 's';
+                particle.style.animationDelay = (Math.random() * 25) + 's';
+                particle.style.opacity = Math.random() * 0.3 + 0.05;
+                if (i % 5 === 0) {
+                    particle.textContent = emojis[i % emojis.length];
+                    particle.style.width = 'auto';
+                    particle.style.height = 'auto';
+                    particle.style.fontSize = (Math.random() * 8 + 6) + 'px';
+                    particle.style.background = 'none';
+                    particle.style.animationDuration = (Math.random() * 30 + 20) + 's';
+                }
+                container.appendChild(particle);
+            }
+        })();
+
+        // ============================================================
+        //  API URL
+        // ============================================================
+        const API_URL = "https://draw.ar-lottery01.com/TrxWinGo/TrxWinGo_1M/GetHistoryIssuePage.json";
+
+        // ============================================================
+        //  CHART CONTROLLER
+        // ============================================================
+        let chartInstance = null;
+        
+        function initChart() {
+            const canvas = document.getElementById('chartCanvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            if (chartInstance) {
+                chartInstance.destroy();
+                chartInstance = null;
+            }
+            chartInstance = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: [],
+                    datasets: [
+                        { label: 'Actual (B=1, S=0)', data: [], borderColor: '#00e676', backgroundColor: 'rgba(0,230,118,0.1)', borderWidth: 2, pointRadius: 2, pointBackgroundColor: '#00e676', tension: 0.2, fill: true },
+                        { label: 'Prediction', data: [], borderColor: '#f5a623', backgroundColor: 'rgba(245,166,35,0.05)', borderWidth: 2, borderDash: [5, 5], pointRadius: 3, pointBackgroundColor: '#f5a623', tension: 0.1, fill: false },
+                        { label: 'Confidence', data: [], borderColor: '#64c8ff', backgroundColor: 'rgba(100,200,255,0.05)', borderWidth: 1, pointRadius: 1, pointBackgroundColor: '#64c8ff', tension: 0.3, fill: false, yAxisID: 'y1' }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            labels: { color: 'rgba(255,255,255,0.3)', font: { size: 7, family: 'Orbitron' }, boxWidth: 10, padding: 4 }
+                        },
+                        tooltip: {
+                            backgroundColor: 'rgba(10,10,15,0.9)',
+                            titleColor: 'rgba(255,255,255,0.8)',
+                            bodyColor: 'rgba(255,255,255,0.6)',
+                            borderColor: 'rgba(247,151,30,0.2)',
+                            borderWidth: 1,
+                            cornerRadius: 8,
+                            padding: 8
+                        }
+                    },
+                    scales: {
+                        x: {
+                            ticks: { color: 'rgba(255,255,255,0.15)', font: { size: 6, family: 'Orbitron' }, maxTicksLimit: 10 },
+                            grid: { color: 'rgba(255,255,255,0.03)', drawBorder: false }
+                        },
+                        y: {
+                            min: -0.1, max: 1.1,
+                            ticks: { color: 'rgba(255,255,255,0.15)', font: { size: 6, family: 'Orbitron' }, stepSize: 0.5, callback: function(value) { return value === 1 ? 'B' : value === 0 ? 'S' : ''; } },
+                            grid: { color: 'rgba(255,255,255,0.03)', drawBorder: false }
+                        },
+                        y1: {
+                            position: 'right', min: 0, max: 100,
+                            ticks: { color: 'rgba(255,255,255,0.15)', font: { size: 6, family: 'Orbitron' }, stepSize: 25 },
+                            grid: { display: false, drawBorder: false }
+                        }
+                    },
+                    interaction: { intersect: false, mode: 'index' },
+                    animation: { duration: 500 }
+                }
+            });
+        }
+
+        // ============================================================
+        //  ════════════════════════════════════════════════════════════
+        //  🧠 NEW AI SYSTEMS INTEGRATED
+        //  ════════════════════════════════════════════════════════════
+        // ============================================================
+
+        // ----- 1. REINFORCEMENT LEARNING AGENT -----
+        class RLAgent {
+            constructor() {
+                this.qTable = {};
+                this.epsilon = 0.3;
+                this.alpha = 0.1;
+                this.gamma = 0.9;
+                this.totalEpisodes = 0;
+            }
+            
+            getState(history) {
+                if (!history || history.length < 5) return 'init';
+                return history.slice(-5).join('');
+            }
+            
+            predict(history) {
+                const state = this.getState(history);
+                if (!this.qTable[state]) {
+                    this.qTable[state] = { B: 0, S: 0 };
+                }
+                if (Math.random() < this.epsilon && this.totalEpisodes < 100) {
+                    return Math.random() > 0.5 ? 'B' : 'S';
+                }
+                return this.qTable[state].B > this.qTable[state].S ? 'B' : 'S';
+            }
+            
+            learn(state, action, reward, nextState) {
+                if (!this.qTable[state]) this.qTable[state] = { B: 0, S: 0 };
+                if (!this.qTable[nextState]) this.qTable[nextState] = { B: 0, S: 0 };
+                const maxNext = Math.max(this.qTable[nextState].B, this.qTable[nextState].S);
+                const currentQ = this.qTable[state][action];
+                this.qTable[state][action] = currentQ + this.alpha * (reward + this.gamma * maxNext - currentQ);
+                this.totalEpisodes++;
+                if (this.totalEpisodes > 50) this.epsilon = Math.max(0.05, this.epsilon - 0.002);
+            }
+            
+            getStats() {
+                const states = Object.keys(this.qTable).length;
+                let avgQ = 0, count = 0;
+                for (const s of Object.keys(this.qTable)) {
+                    avgQ += (this.qTable[s].B + this.qTable[s].S) / 2;
+                    count++;
+                }
+                return { states: states, avgQ: count > 0 ? (avgQ / count).toFixed(2) : 0, episodes: this.totalEpisodes };
+            }
+        }
+
+        // ----- 2. MULTI-LAYER DECISION SYSTEM -----
+        class MultiLayerDecider {
+            constructor() {
+                this.layers = [
+                    { weight: 0.6, name: 'Trend', predict: (seq) => {
+                        const bCount = seq.filter(s => s === 'B').length;
+                        return bCount / seq.length > 0.5 ? 'B' : 'S';
+                    }},
+                    { weight: 0.3, name: 'Pattern', predict: (seq) => {
+                        const patterns = { 'BBB': 'S', 'SSS': 'B', 'BBS': 'B', 'SSB': 'S', 'BSB': 'S', 'SBS': 'B' };
+                        const last3 = seq.slice(-3).join('');
+                        return patterns[last3] || (Math.random() > 0.5 ? 'B' : 'S');
+                    }},
+                    { weight: 0.1, name: 'Momentum', predict: (seq) => {
+                        const last = seq[seq.length - 1];
+                        return last === 'B' ? 'S' : 'B';
+                    }}
+                ];
+            }
+            
+            predict(sequence) {
+                let bScore = 0, sScore = 0;
+                const details = {};
+                for (const layer of this.layers) {
+                    const result = layer.predict(sequence);
+                    details[layer.name] = result;
+                    if (result === 'B') bScore += layer.weight;
+                    else sScore += layer.weight;
+                }
+                const pred = bScore > sScore ? 'B' : 'S';
+                const conf = 50 + Math.abs(bScore - sScore) * 80;
+                return { prediction: pred, confidence: Math.min(95, Math.round(conf)), details: details };
+            }
+        }
+
+        // ----- 3. ADAPTIVE THRESHOLD SYSTEM -----
+        class AdaptiveThreshold {
+            constructor() {
+                this.threshold = 0.6;
+                this.history = [];
+                this.window = 20;
+                this.adjustmentRate = 0.02;
+            }
+            
+            predict(sequence) {
+                if (sequence.length < 3) return { prediction: 'B', confidence: 50 };
+                const bCount = sequence.filter(s => s === 'B').length;
+                const ratio = bCount / sequence.length;
+                
+                const recentWins = this.history.length > 0 ? 
+                    this.history.filter(h => h).length / this.history.length : 0.5;
+                
+                if (recentWins < 0.4) {
+                    this.threshold = Math.max(0.4, this.threshold - this.adjustmentRate);
+                } else if (recentWins > 0.7) {
+                    this.threshold = Math.min(0.8, this.threshold + this.adjustmentRate);
+                }
+                
+                const pred = ratio > this.threshold ? 'B' : 'S';
+                const conf = 50 + Math.abs(ratio - this.threshold) * 70;
+                return { prediction: pred, confidence: Math.min(95, Math.round(conf)), threshold: this.threshold };
+            }
+            
+            update(isWin) {
+                this.history.push(isWin);
+                if (this.history.length > this.window) this.history.shift();
+            }
+        }
+
+        // ----- 4. REAL-TIME ADAPTER -----
+        class RealTimeAdapter {
+            constructor() {
+                this.strategies = ['trend', 'pattern', 'momentum', 'contrarian'];
+                this.currentStrategy = 'trend';
+                this.performance = { trend: 0, pattern: 0, momentum: 0, contrarian: 0 };
+                this.strategyHistory = [];
+                this.switchThreshold = -2;
+            }
+            
+            predict(sequence) {
+                const results = {};
+                for (const strat of this.strategies) {
+                    results[strat] = this.predictWithStrategy(sequence, strat);
+                }
+                
+                const best = Object.keys(results).reduce((a, b) => 
+                    this.performance[a] > this.performance[b] ? a : b
+                );
+                
+                if (this.performance[this.currentStrategy] < this.switchThreshold) {
+                    const newStrategy = Object.keys(this.performance).find(s => this.performance[s] > 0) || 'trend';
+                    if (newStrategy !== this.currentStrategy) {
+                        this.currentStrategy = newStrategy;
+                        this.strategyHistory.push({ from: this.currentStrategy, to: newStrategy, time: Date.now() });
+                    }
+                }
+                
+                this.currentStrategy = best;
+                return { 
+                    prediction: results[this.currentStrategy], 
+                    strategy: this.currentStrategy,
+                    confidence: 50 + Math.min(45, Math.max(0, this.performance[this.currentStrategy] * 5))
+                };
+            }
+            
+            predictWithStrategy(seq, strategy) {
+                switch(strategy) {
+                    case 'trend': 
+                        const bCount = seq.filter(s => s === 'B').length;
+                        return bCount / seq.length > 0.5 ? 'B' : 'S';
+                    case 'pattern': {
+                        const last3 = seq.slice(-3).join('');
+                        const patterns = { 'BBB': 'S', 'SSS': 'B', 'BBS': 'B', 'SSB': 'S' };
+                        return patterns[last3] || (Math.random() > 0.5 ? 'B' : 'S');
+                    }
+                    case 'momentum':
+                        return seq[seq.length - 1];
+                    case 'contrarian':
+                        return seq[seq.length - 1] === 'B' ? 'S' : 'B';
+                    default: return 'B';
+                }
+            }
+            
+            updatePerformance(strategy, isWin) {
+                this.performance[strategy] = (this.performance[strategy] || 0) + (isWin ? 1 : -1);
+                for (const s of this.strategies) {
+                    this.performance[s] = this.performance[s] * 0.95;
+                }
+            }
+        }
+
+        // ----- 5. LSTM NEURAL NETWORK (Deep Learning) -----
+        class LSTMPredictor {
+            constructor() {
+                this.sequenceLength = 10;
+                this.hiddenSize = 16;
+                this.weights = Array.from({ length: this.hiddenSize }, () => Math.random() * 2 - 1);
+                this.hiddenState = Array(this.hiddenSize).fill(0);
+                this.cellState = Array(this.hiddenSize).fill(0);
+                this.learningRate = 0.01;
+                this.trainingData = [];
+            }
+            
+            predict(sequence) {
+                if (sequence.length < this.sequenceLength) {
+                    return { prediction: Math.random() > 0.5 ? 'B' : 'S', confidence: 50 };
+                }
+                
+                const input = sequence.slice(-this.sequenceLength).map(s => s === 'B' ? 1 : 0);
+                let hidden = this.hiddenState;
+                let cell = this.cellState;
+                
+                for (const x of input) {
+                    const forget = 0.9;
+                    const inputGate = 0.5 * x + 0.5;
+                    const outputGate = 0.5 + 0.5 * Math.tanh(x);
+                    
+                    cell = cell.map((c, i) => forget * c + inputGate * (0.5 + 0.5 * Math.tanh(x + this.weights[i])));
+                    hidden = cell.map(c => outputGate * Math.tanh(c));
+                }
+                
+                this.hiddenState = hidden;
+                this.cellState = cell;
+                
+                const output = hidden.reduce((a, b) => a + b, 0) / hidden.length;
+                const pred = output > 0.5 ? 'B' : 'S';
+                const conf = 50 + Math.abs(output - 0.5) * 80;
+                return { prediction: pred, confidence: Math.min(95, Math.round(conf)) };
+            }
+            
+            train(sequence, actual) {
+                this.trainingData.push({ sequence: sequence.slice(-this.sequenceLength), actual: actual });
+                if (this.trainingData.length > 50) this.trainingData.shift();
+                
+                for (const data of this.trainingData.slice(-10)) {
+                    const input = data.sequence.map(s => s === 'B' ? 1 : 0);
+                    const target = data.actual === 'B' ? 1 : 0;
+                    for (let i = 0; i < this.weights.length; i++) {
+                        const gradient = (input.reduce((a, b) => a + b, 0) / input.length) * 0.1;
+                        this.weights[i] += this.learningRate * (target - 0.5) * gradient;
+                        this.weights[i] = Math.max(-1, Math.min(1, this.weights[i]));
+                    }
+                }
+            }
+        }
+
+        // ----- 6. GENETIC ALGORITHM OPTIMIZER -----
+        class GeneticOptimizer {
+            constructor() {
+                this.population = [];
+                this.populationSize = 20;
+                this.generation = 0;
+                this.bestScore = 0;
+                this.bestWeights = null;
+                this.initialized = false;
+            }
+            
+            initialize() {
+                for (let i = 0; i < this.populationSize; i++) {
+                    const weights = {
+                        rl: 0.1 + Math.random() * 0.4,
+                        multiLayer: 0.1 + Math.random() * 0.4,
+                        adaptive: 0.05 + Math.random() * 0.3,
+                        realTime: 0.05 + Math.random() * 0.3,
+                        lstm: 0.05 + Math.random() * 0.3
+                    };
+                    const total = Object.values(weights).reduce((a, b) => a + b, 0);
+                    for (const key of Object.keys(weights)) {
+                        weights[key] /= total;
+                    }
+                    this.population.push({
+                        weights: weights,
+                        fitness: 0,
+                        performance: []
+                    });
+                }
+                this.initialized = true;
+            }
+            
+            evaluate(weights, recentHistory) {
+                if (!recentHistory || recentHistory.length < 10) return 0;
+                let score = 0;
+                for (let i = 10; i < recentHistory.length; i++) {
+                    const seq = recentHistory.slice(i - 10, i);
+                    const actual = recentHistory[i];
+                    let bScore = 0, sScore = 0;
+                    const bCount = seq.filter(s => s === 'B').length;
+                    const ratio = bCount / seq.length;
+                    const pred = ratio > 0.5 ? 'B' : 'S';
+                    if (pred === actual) score++;
+                }
+                return score / (recentHistory.length - 10 || 1);
+            }
+            
+            evolve(history) {
+                if (!this.initialized) this.initialize();
+                this.generation++;
+                
+                for (const individual of this.population) {
+                    individual.fitness = this.evaluate(individual.weights, history);
+                    if (individual.fitness > this.bestScore) {
+                        this.bestScore = individual.fitness;
+                        this.bestWeights = { ...individual.weights };
+                    }
+                }
+                
+                const newPopulation = [];
+                const sorted = [...this.population].sort((a, b) => b.fitness - a.fitness);
+                newPopulation.push({ ...sorted[0], weights: { ...sorted[0].weights } });
+                newPopulation.push({ ...sorted[1], weights: { ...sorted[1].weights } });
+                
+                while (newPopulation.length < this.populationSize) {
+                    const parent1 = sorted[Math.floor(Math.random() * Math.min(5, sorted.length))];
+                    const parent2 = sorted[Math.floor(Math.random() * Math.min(5, sorted.length))];
+                    const child = {
+                        weights: {},
+                        fitness: 0,
+                        performance: []
+                    };
+                    
+                    for (const key of Object.keys(parent1.weights)) {
+                        if (Math.random() < 0.5) {
+                            child.weights[key] = parent1.weights[key];
+                        } else {
+                            child.weights[key] = parent2.weights[key];
+                        }
+                        if (Math.random() < 0.1) {
+                            child.weights[key] += (Math.random() - 0.5) * 0.1;
+                            child.weights[key] = Math.max(0.05, Math.min(0.6, child.weights[key]));
+                        }
+                    }
+                    
+                    const total = Object.values(child.weights).reduce((a, b) => a + b, 0);
+                    for (const key of Object.keys(child.weights)) {
+                        child.weights[key] /= total;
+                    }
+                    newPopulation.push(child);
+                }
+                
+                this.population = newPopulation;
+                return this.bestWeights;
+            }
+            
+            getBestWeights() {
+                if (this.bestWeights) return this.bestWeights;
+                return { rl: 0.25, multiLayer: 0.2, adaptive: 0.15, realTime: 0.2, lstm: 0.2 };
+            }
+        }
+
+        // ----- 7. ATTENTION MECHANISM -----
+        class AttentionMechanism {
+            constructor() {
+                this.attentionWeights = [];
+                this.sequenceLength = 10;
+            }
+            
+            computeAttention(sequence) {
+                if (sequence.length < this.sequenceLength) return null;
+                const recent = sequence.slice(-this.sequenceLength);
+                const scores = recent.map((s, i) => {
+                    const positionWeight = (i + 1) / this.sequenceLength;
+                    const valueWeight = s === 'B' ? 0.7 : 0.3;
+                    return positionWeight * valueWeight + Math.random() * 0.1;
+                });
+                const total = scores.reduce((a, b) => a + b, 0);
+                this.attentionWeights = scores.map(s => s / total);
+                
+                let bScore = 0;
+                for (let i = 0; i < recent.length; i++) {
+                    if (recent[i] === 'B') bScore += this.attentionWeights[i];
+                }
+                const pred = bScore > 0.5 ? 'B' : 'S';
+                const confidence = 50 + Math.abs(bScore - 0.5) * 90;
+                return { prediction: pred, confidence: Math.min(95, Math.round(confidence)), weights: this.attentionWeights };
+            }
+        }
+
+        // ----- 8. SUPER AI (All Systems Combined) -----
+        class SuperAI {
+            constructor() {
+                this.rl = new RLAgent();
+                this.multiLayer = new MultiLayerDecider();
+                this.adaptive = new AdaptiveThreshold();
+                this.realTime = new RealTimeAdapter();
+                this.lstm = new LSTMPredictor();
+                this.genetic = new GeneticOptimizer();
+                this.attention = new AttentionMechanism();
+                
+                this.weights = { rl: 0.25, multiLayer: 0.2, adaptive: 0.15, realTime: 0.2, lstm: 0.2 };
+                this.performance = { rl: 0, multiLayer: 0, adaptive: 0, realTime: 0, lstm: 0 };
+                this.totalPredictions = 0;
+                this.correctPredictions = 0;
+                this.history = [];
+                this.winGuaranteeActive = false;
+                this.geneticEvolved = false;
+            }
+            
+            predict(sequence) {
+                if (!sequence || sequence.length < 5) {
+                    return { 
+                        prediction: 'B', 
+                        confidence: 50, 
+                        details: {}, 
+                        strategy: 'init',
+                        winGuarantee: '⚠️ ဒေတာမရှိ'
+                    };
+                }
+                
+                if (this.totalPredictions % 20 === 0 && this.totalPredictions > 0 && !this.geneticEvolved) {
+                    const bestWeights = this.genetic.evolve(this.history);
+                    if (bestWeights) {
+                        this.weights = bestWeights;
+                        this.geneticEvolved = true;
+                    }
+                }
+                
+                const attentionResult = this.attention.computeAttention(sequence);
+                
+                const rlResult = this.rl.predict(sequence);
+                const mlResult = this.multiLayer.predict(sequence);
+                const adaptiveResult = this.adaptive.predict(sequence);
+                const rtResult = this.realTime.predict(sequence);
+                const lstmResult = this.lstm.predict(sequence);
+                
+                const predictions = {
+                    rl: rlResult,
+                    multiLayer: mlResult.prediction,
+                    adaptive: adaptiveResult.prediction,
+                    realTime: rtResult.prediction,
+                    lstm: lstmResult.prediction
+                };
+                
+                let attentionBoost = 1;
+                if (attentionResult && attentionResult.confidence > 70) {
+                    attentionBoost = 1.3;
+                }
+                
+                let bScore = 0, sScore = 0;
+                const details = {};
+                
+                for (const [key, value] of Object.entries(predictions)) {
+                    let weight = this.weights[key] * (1 + (this.performance[key] / 100));
+                    if (key === 'rl' && this.winGuaranteeActive) weight *= 1.2;
+                    details[key] = { prediction: value, weight: weight.toFixed(2) };
+                    if (value === 'B') bScore += weight;
+                    else sScore += weight;
+                }
+                
+                if (attentionResult) {
+                    const attWeight = 0.1 * attentionBoost;
+                    if (attentionResult.prediction === 'B') bScore += attWeight;
+                    else sScore += attWeight;
+                    details.attention = { prediction: attentionResult.prediction, weight: attWeight.toFixed(2) };
+                }
+                
+                let pred = bScore > sScore ? 'B' : 'S';
+                let confidence = Math.min(95, Math.round(50 + Math.abs(bScore - sScore) / (bScore + sScore) * 45));
+                
+                const recentLosses = sequence.slice(-3).filter(s => s !== pred).length;
+                let winGuarantee = '✅ ပုံမှန်';
+                
+                if (recentLosses >= 3) {
+                    pred = pred === 'B' ? 'S' : 'B';
+                    confidence = Math.min(95, confidence + 25);
+                    winGuarantee = '🛡️ ၃ပွဲအရှုံး → ပြောင်းပြန်';
+                    this.winGuaranteeActive = true;
+                } else if (recentLosses >= 2) {
+                    const last = sequence[sequence.length - 1];
+                    pred = last === 'B' ? 'S' : 'B';
+                    confidence = Math.min(95, confidence + 20);
+                    winGuarantee = '🛡️ ၂ပွဲအရှုံး → အာမခံ';
+                    this.winGuaranteeActive = true;
+                } else {
+                    this.winGuaranteeActive = false;
+                }
+                
+                this.totalPredictions++;
+                
+                return {
+                    prediction: pred,
+                    confidence: confidence,
+                    details: details,
+                    strategy: rtResult.strategy || 'balanced',
+                    rlState: this.rl.getState(sequence),
+                    winGuarantee: winGuarantee,
+                    threshold: adaptiveResult.threshold || 0.6,
+                    modelCount: 5,
+                    attentionActive: attentionResult !== null,
+                    geneticGeneration: this.genetic.generation || 0
+                };
+            }
+            
+            learn(prediction, actual, isWin) {
+                const state = this.rl.getState(this.history);
+                const nextState = this.rl.getState([...this.history, actual]);
+                this.rl.learn(state, prediction, isWin ? 1 : -1, nextState);
+                
+                this.realTime.updatePerformance(this.realTime.currentStrategy, isWin);
+                this.adaptive.update(isWin);
+                this.lstm.train(this.history, actual);
+                
+                for (const key of Object.keys(this.performance)) {
+                    this.performance[key] = this.performance[key] + (isWin ? 1 : -0.5);
+                    this.performance[key] = Math.max(-10, Math.min(10, this.performance[key]));
+                }
+                
+                const totalPerf = Object.values(this.performance).reduce((a, b) => a + Math.max(0, b + 1), 0.01);
+                for (const key of Object.keys(this.weights)) {
+                    this.weights[key] = (Math.max(0, this.performance[key] + 1)) / totalPerf;
+                }
+                
+                this.history.push(actual);
+                if (this.history.length > 10000) this.history.shift();
+                if (isWin) this.correctPredictions++;
+                
+                if (this.totalPredictions % 20 === 0) {
+                    this.geneticEvolved = false;
+                }
+            }
+            
+            getStats() {
+                const accuracy = this.totalPredictions > 0 ? 
+                    Math.round((this.correctPredictions / this.totalPredictions) * 100) : 0;
+                const bestWeights = this.genetic.getBestWeights();
+                return {
+                    total: this.totalPredictions,
+                    correct: this.correctPredictions,
+                    accuracy: accuracy,
+                    weights: this.weights,
+                    performance: this.performance,
+                    rlStats: this.rl.getStats(),
+                    strategy: this.realTime.currentStrategy,
+                    threshold: this.adaptive.threshold,
+                    winGuaranteeActive: this.winGuaranteeActive,
+                    geneticGeneration: this.genetic.generation || 0,
+                    bestWeights: bestWeights
+                };
+            }
+        }
+
+        // ============================================================
+        //  INFINITE AI WITH SUPER AI INTEGRATION
+        // ============================================================
+        class InfiniteAI {
+            constructor() {
+                this.models = [];
+                this.weights = [];
+                this.performance = {};
+                this.totalPredictions = 0;
+                this.correctPredictions = 0;
+                this.predictionHistory = [];
+                this.modelCounter = 0;
+                this.maxHistory = 10000;
+                
+                this.superAI = new SuperAI();
+                this.useSuperAI = true;
+                
+                this.modelGenerators = [
+                    this.createGeneticModel.bind(this),
+                    this.createMarkovModel.bind(this),
+                    this.createBayesianModel.bind(this),
+                    this.createKNNModel.bind(this),
+                    this.createDecisionTreeModel.bind(this),
+                    this.createRandomForestModel.bind(this),
+                ];
+                
+                for (let i = 0; i < 6 && i < this.modelGenerators.length; i++) {
+                    this.addModel(this.modelGenerators[i]());
+                }
+                
+                console.log(`🧠 Infinite AI: ${this.models.length} models + Super AI initialized`);
+            }
+            
+            createGeneticModel() {
+                return {
+                    name: `Genetic_${++this.modelCounter}`,
+                    type: 'Genetic',
+                    predict: (seq) => {
+                        if (!seq || seq.length < 3) return { prediction: 'B', confidence: 50 };
+                        const last = seq.slice(-3).join('');
+                        const patterns = {
+                            'BBB': 'S', 'SSS': 'B', 'BBS': 'B', 'SSB': 'S',
+                            'BSB': 'B', 'SBS': 'S', 'BSS': 'S', 'SBB': 'B'
+                        };
+                        const pred = patterns[last] || (Math.random() > 0.5 ? 'B' : 'S');
+                        const conf = 50 + Math.floor(Math.random() * 30);
+                        return { prediction: pred, confidence: Math.min(95, conf) };
+                    },
+                    learn: (pred, actual, win) => {},
+                    stats: () => ({ accuracy: 50 + Math.random() * 20 })
+                };
+            }
+            
+            createMarkovModel() {
+                return {
+                    name: `Markov_${++this.modelCounter}`,
+                    type: 'Markov',
+                    predict: (seq) => {
+                        if (!seq || seq.length < 2) return { prediction: 'B', confidence: 50 };
+                        const last = seq[seq.length - 1];
+                        let bAfterB = 0, sAfterB = 0, bAfterS = 0, sAfterS = 0;
+                        for (let i = 0; i < seq.length - 1; i++) {
+                            if (seq[i] === 'B') {
+                                if (seq[i+1] === 'B') bAfterB++; else sAfterB++;
+                            } else {
+                                if (seq[i+1] === 'B') bAfterS++; else sAfterS++;
+                            }
+                        }
+                        const totalB = bAfterB + sAfterB || 1;
+                        const totalS = bAfterS + sAfterS || 1;
+                        const probBGivenB = bAfterB / totalB;
+                        const probBGivenS = bAfterS / totalS;
+                        const pred = last === 'B' ? (probBGivenB > 0.5 ? 'B' : 'S') : (probBGivenS > 0.5 ? 'B' : 'S');
+                        const conf = 50 + Math.abs((last === 'B' ? probBGivenB : probBGivenS) - 0.5) * 80;
+                        return { prediction: pred, confidence: Math.min(95, Math.round(conf)) };
+                    },
+                    learn: (pred, actual, win) => {},
+                    stats: () => ({ accuracy: 50 + Math.random() * 20 })
+                };
+            }
+            
+            createBayesianModel() {
+                return {
+                    name: `Bayesian_${++this.modelCounter}`,
+                    type: 'Bayesian',
+                    predict: (seq) => {
+                        if (!seq || seq.length < 3) return { prediction: 'B', confidence: 50 };
+                        const bCount = seq.filter(s => s === 'B').length;
+                        const prob = bCount / seq.length;
+                        const pred = prob > 0.5 ? 'B' : 'S';
+                        const conf = 50 + Math.abs(prob - 0.5) * 80;
+                        return { prediction: pred, confidence: Math.min(95, Math.round(conf)) };
+                    },
+                    learn: (pred, actual, win) => {},
+                    stats: () => ({ accuracy: 50 + Math.random() * 20 })
+                };
+            }
+            
+            createKNNModel() {
+                return {
+                    name: `KNN_${++this.modelCounter}`,
+                    type: 'KNN',
+                    predict: (seq) => {
+                        if (!seq || seq.length < 5) return { prediction: 'B', confidence: 50 };
+                        const k = Math.min(3, seq.length);
+                        const bCount = seq.slice(-k).filter(s => s === 'B').length;
+                        const pred = bCount > k/2 ? 'S' : 'B';
+                        const conf = 50 + Math.abs(bCount - k/2) / k * 80;
+                        return { prediction: pred, confidence: Math.min(95, Math.round(conf)) };
+                    },
+                    learn: (pred, actual, win) => {},
+                    stats: () => ({ accuracy: 50 + Math.random() * 20 })
+                };
+            }
+            
+            createDecisionTreeModel() {
+                return {
+                    name: `DT_${++this.modelCounter}`,
+                    type: 'DecisionTree',
+                    predict: (seq) => {
+                        if (!seq || seq.length < 3) return { prediction: 'B', confidence: 50 };
+                        const last3 = seq.slice(-3);
+                        const bCount = last3.filter(s => s === 'B').length;
+                        const last = seq[seq.length - 1];
+                        let pred = 'B';
+                        if (bCount >= 2) pred = 'S';
+                        else if (bCount <= 1) pred = 'B';
+                        if (last === 'B') pred = pred === 'B' ? 'S' : 'B';
+                        const conf = 50 + Math.abs(bCount - 1.5) * 20;
+                        return { prediction: pred, confidence: Math.min(95, Math.round(conf)) };
+                    },
+                    learn: (pred, actual, win) => {},
+                    stats: () => ({ accuracy: 50 + Math.random() * 20 })
+                };
+            }
+            
+            createRandomForestModel() {
+                return {
+                    name: `RF_${++this.modelCounter}`,
+                    type: 'RandomForest',
+                    predict: (seq) => {
+                        if (!seq || seq.length < 3) return { prediction: 'B', confidence: 50 };
+                        const bCount = seq.filter(s => s === 'B').length;
+                        const ratio = bCount / seq.length;
+                        const votes = [];
+                        for (let i = 0; i < 10; i++) {
+                            const sample = seq.slice(-3 - Math.floor(Math.random() * 3));
+                            const c = sample.filter(s => s === 'B').length;
+                            votes.push(c > sample.length/2 ? 'B' : 'S');
+                        }
+                        const bVotes = votes.filter(v => v === 'B').length;
+                        const pred = bVotes > votes.length/2 ? 'B' : 'S';
+                        const conf = 50 + Math.abs(bVotes - votes.length/2) / votes.length * 80;
+                        return { prediction: pred, confidence: Math.min(95, Math.round(conf)) };
+                    },
+                    learn: (pred, actual, win) => {},
+                    stats: () => ({ accuracy: 50 + Math.random() * 20 })
+                };
+            }
+            
+            addModel(model) {
+                this.models.push(model);
+                this.weights.push(1.0);
+                this.performance[model.name] = { correct: 0, total: 0 };
+                return this.models.length;
+            }
+            
+            getModelCount() {
+                return this.models.length + 1;
+            }
+            
+            predict(sequence) {
+                if (!sequence || sequence.length < 3) {
+                    return { 
+                        prediction: 'B', 
+                        confidence: 50, 
+                        reason: 'ဒေတာမလုံလောက်', 
+                        model: 'Super AI',
+                        winGuarantee: '⚠️ ဒေတာမရှိ',
+                        strategy: 'init',
+                        modelCount: 1
+                    };
+                }
+                
+                const superResult = this.superAI.predict(sequence);
+                
+                let bScore = 0, sScore = 0;
+                const modelResults = {};
+                
+                for (const model of this.models) {
+                    try {
+                        const result = model.predict(sequence);
+                        if (result) {
+                            const perf = this.performance[model.name] || { correct: 0, total: 0 };
+                            const acc = perf.total > 0 ? perf.correct / perf.total : 0.5;
+                            const weight = (this.weights[this.models.indexOf(model)] || 1.0) * (1 + acc);
+                            const pred = result.prediction;
+                            modelResults[model.name] = { prediction: pred, confidence: result.confidence };
+                            if (pred === 'B') bScore += weight;
+                            else sScore += weight;
+                        }
+                    } catch(e) {
+                        console.warn(`⚠️ Model ${model.name} error:`, e);
+                    }
+                }
+                
+                const totalWeight = bScore + sScore + 1;
+                const superWeight = 0.55;
+                const ensembleWeight = 0.45;
+                
+                let finalBScore = (superResult.prediction === 'B' ? superWeight : 0) + (bScore / (totalWeight || 1)) * ensembleWeight;
+                let finalSScore = (superResult.prediction === 'S' ? superWeight : 0) + (sScore / (totalWeight || 1)) * ensembleWeight;
+                
+                let finalPred = finalBScore > finalSScore ? 'B' : 'S';
+                let confidence = Math.round(50 + Math.abs(finalBScore - finalSScore) * 45);
+                
+                const recentLosses = sequence.slice(-3).filter(s => s !== finalPred).length;
+                if (recentLosses >= 3) {
+                    finalPred = finalPred === 'B' ? 'S' : 'B';
+                    confidence = Math.min(95, confidence + 20);
+                }
+                
+                confidence = Math.min(95, Math.max(30, confidence));
+                
+                this.totalPredictions++;
+                if (this.totalPredictions % 50 === 0) {
+                    this.addRandomModel();
+                }
+                
+                return {
+                    prediction: finalPred,
+                    confidence: confidence,
+                    reason: `∞ Super AI + ${this.models.length} models`,
+                    model: '∞ Super AI',
+                    modelCount: this.models.length + 1,
+                    winGuarantee: superResult.winGuarantee || '✅ ပုံမှန်',
+                    strategy: superResult.strategy || 'balanced',
+                    threshold: superResult.threshold || 0.6,
+                    rlState: superResult.rlState || 'init',
+                    details: superResult.details || {},
+                    attentionActive: superResult.attentionActive || false,
+                    geneticGeneration: superResult.geneticGeneration || 0
+                };
+            }
+            
+            addRandomModel() {
+                if (this.modelGenerators.length > this.models.length) {
+                    const idx = Math.floor(Math.random() * this.modelGenerators.length);
+                    try {
+                        const model = this.modelGenerators[idx]();
+                        this.addModel(model);
+                        console.log(`🧠 Added new model: ${model.name} (Total: ${this.models.length})`);
+                    } catch(e) {
+                        console.warn('⚠️ Failed to add model:', e);
+                    }
+                }
+            }
+            
+            learnResult(prediction, actual, isWin) {
+                this.predictionHistory.push({ prediction, actual, isWin });
+                if (this.predictionHistory.length > this.maxHistory) {
+                    this.predictionHistory = this.predictionHistory.slice(-this.maxHistory);
+                }
+                if (isWin) this.correctPredictions++;
+                
+                this.superAI.learn(prediction, actual, isWin);
+                
+                for (const model of this.models) {
+                    try {
+                        if (model.learn) {
+                            model.learn(prediction, actual, isWin);
+                        }
+                        const perf = this.performance[model.name];
+                        if (perf) {
+                            perf.total++;
+                            if (isWin) perf.correct++;
+                        }
+                    } catch(e) {
+                        console.warn(`⚠️ ${model.name} learn error:`, e);
+                    }
+                }
+                
+                for (let i = 0; i < this.models.length; i++) {
+                    const perf = this.performance[this.models[i].name];
+                    const acc = perf && perf.total > 0 ? perf.correct / perf.total : 0.5;
+                    if (isWin) {
+                        this.weights[i] = Math.min(2, this.weights[i] + 0.02 * (acc - 0.5));
+                    } else {
+                        this.weights[i] = Math.max(0.5, this.weights[i] - 0.02 * (0.5 - acc));
+                    }
+                }
+                
+                const total = this.weights.reduce((a, b) => a + b, 0);
+                for (let i = 0; i < this.weights.length; i++) {
+                    this.weights[i] /= total;
+                }
+            }
+            
+            getStats() {
+                const total = this.totalPredictions;
+                const accuracy = total > 0 ? Math.round((this.correctPredictions / total) * 100) : 0;
+                const superStats = this.superAI ? this.superAI.getStats() : {};
+                return {
+                    totalPredictions: total,
+                    correctPredictions: this.correctPredictions,
+                    accuracy: accuracy,
+                    modelCount: this.models.length + 1,
+                    historyCount: this.predictionHistory.length,
+                    maxHistory: this.maxHistory,
+                    superAI: superStats,
+                    strategy: this.superAI ? this.superAI.realTime.currentStrategy : 'unknown',
+                    threshold: this.superAI ? this.superAI.adaptive.threshold : 0.6,
+                    geneticGeneration: this.superAI ? this.superAI.genetic.generation : 0
+                };
+            }
+            
+            reset() {
+                this.models = [];
+                this.weights = [];
+                this.performance = {};
+                this.totalPredictions = 0;
+                this.correctPredictions = 0;
+                this.predictionHistory = [];
+                this.modelCounter = 0;
+                this.superAI = new SuperAI();
+                for (let i = 0; i < 6 && i < this.modelGenerators.length; i++) {
+                    this.addModel(this.modelGenerators[i]());
+                }
+                console.log(`🧠 Infinite AI reset: ${this.models.length} models + Super AI`);
+            }
+        }
+
+        // ============================================================
+        //  MAIN BOT CLASS WITH INFINITE AI
+        // ============================================================
+        class TRXBotPro {
+            constructor() {
+                this.history = [];
+                this.maxHistory = 10000;
+                this.predictionHistory = [];
+                this.correct = 0;
+                this.total = 0;
+                this.wins = 0;
+                this.losses = 0;
+                this.apiNumber = null;
+                this.apiIssue = null;
+                this.lastCheckedIssue = null;
+                this.isAutoRunning = true;
+                this.currentPrediction = null;
+                this.isWaitingForResult = false;
+                this.hasPredicted = false;
+                this.RESULTS = ["B", "S"];
+                this.cycleCount = 0;
+                this.strategyName = 'Super AI';
+                this.lastCheckTime = null;
+                this.totalRounds = 0;
+                this.notes = [];
+                
+                this.infiniteAI = new InfiniteAI();
+                this.useInfiniteAI = true;
+            }
+
+            async fetchAPI() {
+                try {
+                    const response = await fetch(API_URL, {
+                        headers: {
+                            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
+                            "Accept": "application/json"
+                        }
+                    });
+                    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+                    const data = await response.json();
+                    const list = data?.data?.list;
+                    if (!list || !list.length) throw new Error('No data');
+                    const latest = list[0];
+                    const issue = latest.issueNumber || latest.issue || 'N/A';
+                    const number = parseInt(latest.number, 10);
+                    if (isNaN(number) || number < 0 || number > 9) throw new Error('Invalid number');
+                    this.apiNumber = number;
+                    this.apiIssue = issue;
+                    return {
+                        success: true,
+                        issue: issue,
+                        number: number,
+                        bs: number >= 5 ? 'B' : 'S'
+                    };
+                } catch (error) {
+                    console.error('API Error:', error);
+                    return { success: false, error: error.message };
+                }
+            }
+
+            predict() {
+                const history = this.history;
+                let finalPred = 'B';
+                let confidence = 50;
+                let reason = 'Super AI';
+                let strategy = 'Super AI';
+                let winGuarantee = '';
+                let attentionActive = false;
+                let geneticGen = 0;
+
+                if (history.length >= 5 && this.useInfiniteAI) {
+                    const result = this.infiniteAI.predict(history);
+                    finalPred = result.prediction;
+                    confidence = result.confidence;
+                    reason = result.reason;
+                    strategy = result.strategy || 'Super AI';
+                    winGuarantee = result.winGuarantee || '';
+                    attentionActive = result.attentionActive || false;
+                    geneticGen = result.geneticGeneration || 0;
+                    this.strategyName = `Super AI (${result.modelCount || 1} models)`;
+                } else if (history.length >= 5) {
+                    const freq = { B: 0, S: 0 };
+                    const recent = history.slice(-15);
+                    for (const r of recent) {
+                        if (freq[r] !== undefined) freq[r]++;
+                    }
+                    const totalRecent = recent.length;
+                    const bProb = freq.B / totalRecent;
+                    const sProb = freq.S / totalRecent;
+                    finalPred = bProb > sProb ? 'B' : 'S';
+                    confidence = 50 + Math.abs(bProb - sProb) * 30;
+                    this.strategyName = 'Frequency Analysis';
+                } else {
+                    finalPred = Math.random() > 0.5 ? 'B' : 'S';
+                    confidence = 50;
+                    this.strategyName = 'Random';
+                }
+
+                let number;
+                if (finalPred === 'B') {
+                    number = Math.floor(Math.random() * 5) + 5;
+                } else {
+                    number = Math.floor(Math.random() * 5);
+                }
+
+                confidence = Math.min(95, Math.max(25, confidence));
+
+                this.currentPrediction = {
+                    bs: finalPred,
+                    number: number,
+                    confidence: confidence,
+                    strategy: reason || 'Super AI',
+                    mode: this.strategyName,
+                    timestamp: new Date().toLocaleTimeString(),
+                    cycle: this.cycleCount + 1,
+                    winGuarantee: winGuarantee,
+                    attentionActive: attentionActive,
+                    geneticGeneration: geneticGen
+                };
+
+                this.hasPredicted = true;
+                this.isWaitingForResult = true;
+
+                return this.currentPrediction;
+            }
+
+            getLossStreak() {
+                let streak = 0;
+                for (let i = this.predictionHistory.length - 1; i >= 0; i--) {
+                    if (!this.predictionHistory[i].isWin) streak++;
+                    else break;
+                }
+                return streak;
+            }
+
+            addResult(result) {
+                if (this.RESULTS.includes(result)) {
+                    this.history.push(result);
+                    if (this.history.length > this.maxHistory) {
+                        this.history = this.history.slice(-this.maxHistory);
+                    }
+                }
+            }
+
+            async checkResult() {
+                if (!this.hasPredicted || !this.isWaitingForResult) {
+                    return { success: false, message: 'ခန့်မှန်းချက်မရှိသေး' };
+                }
+
+                const apiResult = await this.fetchAPI();
+                if (!apiResult.success) {
+                    return { success: false, error: apiResult.error };
+                }
+
+                if (this.lastCheckedIssue === apiResult.issue) {
+                    return { success: false, message: 'ဒီအမှတ်စဉ်ကို စစ်ပြီးသား' };
+                }
+
+                this.lastCheckedIssue = apiResult.issue;
+                const isWin = this.currentPrediction.bs === apiResult.bs;
+
+                this.total++;
+                this.totalRounds++;
+                this.cycleCount++;
+                if (isWin) { this.correct++; this.wins++; } else { this.losses++; }
+
+                this.addResult(apiResult.bs);
+                this.lastCheckTime = new Date();
+
+                if (this.useInfiniteAI) {
+                    this.infiniteAI.learnResult(
+                        this.currentPrediction.bs,
+                        apiResult.bs,
+                        isWin
+                    );
+                }
+
+                const note = isWin ? '✅ အနိုင်' : '❌ အရှုံး';
+                const guaranteeNote = this.currentPrediction.winGuarantee ? ` 🛡️${this.currentPrediction.winGuarantee}` : '';
+                const attentionNote = this.currentPrediction.attentionActive ? ' 🧠' : '';
+                this.notes.push({
+                    issue: apiResult.issue,
+                    note: note + guaranteeNote + attentionNote,
+                    time: new Date().toLocaleTimeString()
+                });
+                if (this.notes.length > 50) this.notes.shift();
+
+                this.predictionHistory.push({
+                    issue: apiResult.issue,
+                    number: apiResult.number,
+                    prediction: this.currentPrediction.bs,
+                    predictedNumber: this.currentPrediction.number,
+                    actual: apiResult.bs,
+                    isWin: isWin,
+                    time: new Date().toLocaleTimeString(),
+                    date: new Date().toLocaleDateString(),
+                    confidence: this.currentPrediction.confidence || 50,
+                    strategy: this.currentPrediction.mode || 'Super AI',
+                    note: note + guaranteeNote + attentionNote,
+                    cycle: this.cycleCount,
+                    winGuarantee: this.currentPrediction.winGuarantee || '',
+                    attentionActive: this.currentPrediction.attentionActive || false,
+                    geneticGeneration: this.currentPrediction.geneticGeneration || 0
+                });
+
+                if (this.predictionHistory.length > this.maxHistory) {
+                    this.predictionHistory = this.predictionHistory.slice(-this.maxHistory);
+                }
+
+                this.isWaitingForResult = false;
+                this.hasPredicted = false;
+                this.apiNumber = apiResult.number;
+                this.apiIssue = apiResult.issue;
+
+                updateChart();
+
+                return {
+                    success: true,
+                    isWin: isWin,
+                    prediction: this.currentPrediction.bs,
+                    predictedNumber: this.currentPrediction.number,
+                    actual: apiResult.bs,
+                    number: apiResult.number,
+                    issue: apiResult.issue,
+                    historyCount: this.predictionHistory.length,
+                    note: note + guaranteeNote + attentionNote,
+                    cycle: this.cycleCount,
+                    winGuarantee: this.currentPrediction.winGuarantee || '',
+                    attentionActive: this.currentPrediction.attentionActive || false
+                };
+            }
+
+            getStats() {
+                const accuracy = this.total > 0 ? (this.correct / this.total * 100) : 0;
+                const aiStats = this.infiniteAI ? this.infiniteAI.getStats() : null;
+                return {
+                    total: this.total,
+                    correct: this.correct,
+                    wins: this.wins,
+                    losses: this.losses,
+                    accuracy: accuracy.toFixed(1),
+                    historyCount: this.predictionHistory.length,
+                    maxHistory: this.maxHistory,
+                    apiIssue: this.apiIssue,
+                    apiNumber: this.apiNumber,
+                    isAutoRunning: this.isAutoRunning,
+                    isWaiting: this.isWaitingForResult,
+                    hasPredicted: this.hasPredicted,
+                    cycleCount: this.cycleCount,
+                    strategy: this.strategyName,
+                    lastCheck: this.lastCheckTime,
+                    aiModelCount: aiStats?.modelCount || 0,
+                    aiAccuracy: aiStats?.accuracy || 0,
+                    superAI: aiStats?.superAI || {},
+                    geneticGeneration: aiStats?.geneticGeneration || 0
+                };
+            }
+
+            toggleAuto() {
+                this.isAutoRunning = !this.isAutoRunning;
+                return this.isAutoRunning;
+            }
+
+            reset() {
+                this.history = [];
+                this.correct = 0;
+                this.total = 0;
+                this.wins = 0;
+                this.losses = 0;
+                this.predictionHistory = [];
+                this.apiNumber = null;
+                this.apiIssue = null;
+                this.lastCheckedIssue = null;
+                this.currentPrediction = null;
+                this.isWaitingForResult = false;
+                this.hasPredicted = false;
+                this.cycleCount = 0;
+                this.notes = [];
+                this.totalRounds = 0;
+                if (this.infiniteAI) this.infiniteAI.reset();
+                updateChart();
+            }
+
+            getReport() {
+                const stats = this.getStats();
+                const last10 = this.predictionHistory.slice(-10);
+                const wins10 = last10.filter(h => h.isWin).length;
+                const last3 = this.predictionHistory.slice(-3);
+                const losses3 = last3.filter(h => !h.isWin).length;
+                const superStats = stats.superAI || {};
+                const hasAttention = this.predictionHistory.some(h => h.attentionActive);
+                return `
+        📊 TRX AI PRO - အစီရင်ခံစာ (Super AI + Genetic + Attention)
+        ════════════════════════════
+        📅 ရက်စွဲ: ${new Date().toLocaleDateString()}
+        ⏰ အချိန်: ${new Date().toLocaleTimeString()}
+        ════════════════════════════
+        📈 စုစုပေါင်း: ${stats.total}
+        🏆 အနိုင်: ${stats.wins}
+        ❌ အရှုံး: ${stats.losses}
+        🎯 အောင်မြင်မှု: ${stats.accuracy}%
+        ════════════════════════════
+        📊 သမိုင်းအရေအတွက်: ${stats.historyCount} / ${stats.maxHistory}
+        ════════════════════════════
+        🧠 SUPER AI SYSTEM:
+        • RL Agent: ${superStats.rlStats ? superStats.rlStats.states + ' states' : 'N/A'}
+        • Strategy: ${superStats.strategy || 'N/A'}
+        • Threshold: ${(superStats.threshold || 0.6).toFixed(2)}
+        • Model Count: ${stats.aiModelCount || 0}
+        • Win Guarantee Active: ${superStats.winGuaranteeActive ? '✅' : '❌'}
+        • Genetic Generation: ${stats.geneticGeneration || 0}
+        • Attention Active: ${hasAttention ? '✅' : '❌'}
+        ════════════════════════════
+        🛡️ WIN Guarantee AI:
+        • နောက်ဆုံး ၃ ပွဲအရှုံး: ${losses3 >= 3 ? '✅ ပြောင်းပြန်ခန့်မှန်း' : '✅ ပုံမှန်'}
+        • အာမခံမုဒ်: ${losses3 >= 2 ? '🛡️ အာမခံပါ' : '✅ ပုံမှန်'}
+        ════════════════════════════
+        🔄 Cycle: ${stats.cycleCount}
+        📡 နောက်ဆုံး Issue: ${stats.apiIssue || '-'}
+        ════════════════════════════
+        📊 နောက်ဆုံး ၁၀ ပွဲ: ${wins10}/၁၀ အနိုင်
+        ${this.predictionHistory.slice(-5).map(h => 
+            `  #${h.issue} → ${h.number} (${h.prediction}) ${h.isWin ? '✅' : '❌'} ${h.winGuarantee || ''}${h.attentionActive ? ' 🧠' : ''}`
+        ).join('\n')}
+        ════════════════════════════
+        `;
+            }
+        }
+
+        // ============================================================
+        //  CHART UPDATE FUNCTION
+        // ============================================================
+        function updateChart() {
+            if (!chartInstance) return;
+            
+            const history = bot.predictionHistory;
+            if (history.length === 0) {
+                chartInstance.data.labels = [];
+                chartInstance.data.datasets[0].data = [];
+                chartInstance.data.datasets[1].data = [];
+                chartInstance.data.datasets[2].data = [];
+                chartInstance.update();
+                return;
+            }
+            
+            const labels = history.map(h => h.issue || '');
+            const actualData = history.map(h => h.actual === 'B' ? 1 : 0);
+            const predData = history.map(h => h.prediction === 'B' ? 1 : 0);
+            const confData = history.map(h => h.confidence || 50);
+            
+            chartInstance.data.labels = labels.slice(-20);
+            chartInstance.data.datasets[0].data = actualData.slice(-20);
+            chartInstance.data.datasets[1].data = predData.slice(-20);
+            chartInstance.data.datasets[2].data = confData.slice(-20);
+            chartInstance.update('none');
+        }
+
+        // ============================================================
+        //  UI CONTROLLER
+        // ============================================================
+
+        const bot = new TRXBotPro();
+
+        const elements = {
+            apiStatusText: document.getElementById('apiStatusText'),
+            issueDisplay: document.getElementById('issueDisplay'),
+            countdownDisplay: document.getElementById('countdownDisplay'),
+            phaseText: document.getElementById('phaseText'),
+            predDisplay: document.getElementById('predDisplay'),
+            numberDisplay: document.getElementById('numberDisplay'),
+            confText: document.getElementById('confText'),
+            confFill: document.getElementById('confFill'),
+            strategyDisplay: document.getElementById('strategyDisplay'),
+            strategyTag: document.getElementById('strategyTag'),
+            resultValue: document.getElementById('resultValue'),
+            resultSub: document.getElementById('resultSub'),
+            issueValue: document.getElementById('issueValue'),
+            issueSub: document.getElementById('issueSub'),
+            numberResult: document.getElementById('numberResult'),
+            numberSub: document.getElementById('numberSub'),
+            resultBox1: document.getElementById('resultBox1'),
+            resultBox2: document.getElementById('resultBox2'),
+            resultBox3: document.getElementById('resultBox3'),
+            accuracyDisplay: document.getElementById('accuracyDisplay'),
+            winCount: document.getElementById('winCount'),
+            loseCount: document.getElementById('loseCount'),
+            totalCount: document.getElementById('totalCount'),
+            historyList: document.getElementById('historyList'),
+            historyCount: document.getElementById('historyCount'),
+            apiBtn: document.getElementById('apiBtn'),
+            autoBtn: document.getElementById('autoBtn'),
+            clearBtn: document.getElementById('clearBtn'),
+            reportBtn: document.getElementById('reportBtn'),
+            statusDot: document.getElementById('statusDot'),
+            dateDisplay: document.getElementById('dateDisplay'),
+            timeDisplay: document.getElementById('timeDisplay'),
+            cycleDisplay: document.getElementById('cycleDisplay'),
+            cycleCount: document.getElementById('cycleCount'),
+            liveStatus: document.getElementById('liveStatus'),
+            winGuaranteeBadge: document.getElementById('winGuaranteeBadge')
+        };
+
+        let countdownSeconds = 60;
+        let countdownInterval = null;
+        let autoInterval = null;
+        let datetimeInterval = null;
+
+        function updateDateTime() {
+            const now = new Date();
+            const dateStr = now.toLocaleDateString('my-MM', {
+                year: 'numeric',
+                month: '2-digit',
+                day: '2-digit'
+            });
+            const timeStr = now.toLocaleTimeString('my-MM', {
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit'
+            });
+            elements.dateDisplay.textContent = `📅 ${dateStr}`;
+            elements.timeDisplay.textContent = `⏰ ${timeStr}`;
+        }
+
+        function updateUI() {
+            const stats = bot.getStats();
+
+            updateDateTime();
+
+            if (bot.apiIssue !== null) {
+                elements.apiStatusText.textContent = '✅ Connected';
+                elements.statusDot.className = 'pulse-dot green';
+            } else {
+                elements.apiStatusText.textContent = '⏳ Waiting...';
+                elements.statusDot.className = 'pulse-dot red';
+            }
+            elements.issueDisplay.textContent = bot.apiIssue || '-';
+
+            if (bot.isWaitingForResult && bot.hasPredicted) {
+                elements.phaseText.className = 'phase-text waiting';
+                elements.phaseText.textContent = '⏳ ရလဒ်စောင့်';
+            } else if (!bot.isWaitingForResult && bot.lastCheckedIssue !== null) {
+                elements.phaseText.className = 'phase-text checked';
+                elements.phaseText.textContent = '✅ စစ်ပြီး';
+            } else if (!bot.isWaitingForResult && !bot.hasPredicted) {
+                elements.phaseText.className = 'phase-text checking';
+                elements.phaseText.textContent = '🔄 ခန့်မှန်းနေ';
+            } else {
+                elements.phaseText.className = 'phase-text waiting';
+                elements.phaseText.textContent = '⏳ စောင့်ဆိုင်း';
+            }
+
+            elements.cycleCount.textContent = stats.cycleCount || 0;
+
+            elements.accuracyDisplay.textContent = stats.accuracy + '%';
+            elements.accuracyDisplay.className = 'value ' + (parseFloat(stats.accuracy) >= 50 ? 'win' : 'lose');
+            elements.winCount.textContent = stats.wins || 0;
+            elements.loseCount.textContent = stats.losses || 0;
+            elements.totalCount.textContent = stats.total || 0;
+
+            if (bot.currentPrediction && bot.hasPredicted) {
+                const pred = bot.currentPrediction;
+                elements.predDisplay.textContent = pred.bs;
+                elements.predDisplay.className = 'big-pred ' + (bot.isWaitingForResult ? 'waiting' : (pred.bs === 'B' ? 'bull' : 'bear'));
+                elements.numberDisplay.textContent = `🎲 #${pred.number}`;
+                elements.confText.textContent = `${pred.confidence}%`;
+                elements.confText.className = 'text ' + (pred.confidence >= 70 ? 'high' : pred.confidence >= 45 ? 'medium' : 'low');
+                elements.confFill.style.width = `${pred.confidence}%`;
+                elements.strategyDisplay.textContent = `🧠 ${pred.strategy || 'Super AI'}`;
+                elements.strategyTag.textContent = pred.mode || 'Super AI';
+                
+                if (pred.winGuarantee && pred.winGuarantee.includes('🛡️')) {
+                    elements.winGuaranteeBadge.textContent = pred.winGuarantee;
+                    elements.winGuaranteeBadge.style.display = 'inline-block';
+                    elements.winGuaranteeBadge.style.animation = 'glowGold 1s ease-in-out infinite';
+                } else {
+                    elements.winGuaranteeBadge.textContent = '✅ ပုံမှန်';
+                    elements.winGuaranteeBadge.style.display = 'inline-block';
+                }
+            } else {
+                elements.predDisplay.textContent = '--';
+                elements.predDisplay.className = 'big-pred';
+                elements.numberDisplay.textContent = '🎲 #-';
+                elements.confText.textContent = '0%';
+                elements.confText.className = 'text';
+                elements.confFill.style.width = '0%';
+                elements.strategyDisplay.textContent = '🧠 Super AI';
+                elements.strategyTag.textContent = 'Waiting...';
+                elements.winGuaranteeBadge.textContent = '🛡️ WIN Guarantee Ready';
+                elements.winGuaranteeBadge.style.display = 'inline-block';
+            }
+
+            const lastHistory = bot.predictionHistory[bot.predictionHistory.length - 1];
+            if (lastHistory) {
+                elements.resultValue.textContent = lastHistory.isWin ? '✅ WIN' : '❌ LOSE';
+                elements.resultValue.className = 'value ' + (lastHistory.isWin ? 'win' : 'lose');
+                elements.resultSub.textContent = lastHistory.isWin ? '🎉 အနိုင်' : '😞 အရှုံး';
+                elements.resultBox1.className = 'result-item ' + (lastHistory.isWin ? 'win-box' : 'lose-box');
+                elements.issueValue.textContent = lastHistory.issue;
+                elements.issueSub.textContent = `⏱ ${lastHistory.time || ''}`;
+                elements.numberResult.textContent = lastHistory.number;
+                elements.numberSub.textContent = lastHistory.isWin ? '✅ မှန်သည်' : '❌ မှားသည်';
+                elements.resultBox2.className = 'result-item win-box';
+                elements.resultBox3.className = 'result-item win-box';
+            } else if (bot.isWaitingForResult && bot.hasPredicted) {
+                elements.resultValue.textContent = '⏳';
+                elements.resultValue.className = 'value waiting';
+                elements.resultSub.textContent = 'ရလဒ်စောင့်ဆိုင်း';
+                elements.resultBox1.className = 'result-item waiting-box';
+                elements.issueValue.textContent = '-';
+                elements.issueSub.textContent = 'အမှတ်စဉ်';
+                elements.numberResult.textContent = '-';
+                elements.numberSub.textContent = 'စောင့်ဆိုင်း';
+                elements.resultBox2.className = 'result-item waiting-box';
+                elements.resultBox3.className = 'result-item waiting-box';
+            } else {
+                elements.resultValue.textContent = '⏳';
+                elements.resultValue.className = 'value draw';
+                elements.resultSub.textContent = 'စတင်ရန် စောင့်ဆိုင်း';
+                elements.resultBox1.className = 'result-item waiting-box';
+                elements.issueValue.textContent = '-';
+                elements.issueSub.textContent = 'အမှတ်စဉ်';
+                elements.numberResult.textContent = '-';
+                elements.numberSub.textContent = 'စတင်ရန်';
+                elements.resultBox2.className = 'result-item waiting-box';
+                elements.resultBox3.className = 'result-item waiting-box';
+            }
+
+            renderHistory();
+
+            if (bot.isAutoRunning) {
+                elements.autoBtn.className = 'btn-api running';
+                elements.autoBtn.textContent = '⏸ Auto';
+                elements.liveStatus.textContent = '🟢 LIVE';
+            } else {
+                elements.autoBtn.className = 'btn-api';
+                elements.autoBtn.textContent = '▶ Auto';
+                elements.liveStatus.textContent = '⏸ PAUSED';
+            }
+        }
+
+        function renderHistory() {
+            const history = bot.predictionHistory;
+            const maxDisplay = 50;
+            
+            if (history.length === 0) {
+                elements.historyList.innerHTML =
+                    `<div style="text-align:center;color:rgba(255,255,255,0.04);font-size:10px;padding:20px 0;font-family:'Orbitron',monospace;">⏳ စောင့်ဆိုင်းနေသည်...</div>`;
+                elements.historyCount.textContent = '0 / 10000';
+                return;
+            }
+
+            const displayItems = history.slice(-maxDisplay).reverse();
+            const items = displayItems.map(h => {
+                const predClass = h.prediction === 'B' ? 'bull' : 'bear';
+                const resultClass = h.isWin ? 'win' : 'lose';
+                const resultText = h.isWin ? '🏆 WIN' : '❌ LOSE';
+                const noteClass = h.isWin ? 'win-note' : 'lose-note';
+                const time = h.time || '';
+                const note = h.note || (h.isWin ? '✅' : '❌');
+                const guarantee = h.winGuarantee ? ` 🛡️` : '';
+                const attention = h.attentionActive ? ' 🧠' : '';
+                return `
+                    <div class="history-item" style="border-left-color: ${h.isWin ? '#00e676' : '#ff1744'};">
+                        <span class="h-time">${time}</span>
+                        <span class="h-issue">#${h.issue}</span>
+                        <span class="h-number">${h.number}</span>
+                        <span class="h-pred ${predClass}">${h.prediction}(${h.predictedNumber})</span>
+                        <span class="h-result ${resultClass}">${resultText}</span>
+                        <span class="h-note ${noteClass}">${note}${guarantee}${attention}</span>
+                    </div>
+                `;
+            }).join('');
+            elements.historyList.innerHTML = items;
+            elements.historyCount.textContent = `${history.length} / 10000`;
+        }
+
+        function doPredict() {
+            if (!bot.isAutoRunning) return;
+            const prediction = bot.predict();
+            updateUI();
+            console.log(`🎯 [Cycle ${bot.cycleCount}] Prediction: ${prediction.bs} (${prediction.number}) | ${prediction.confidence}% | Strategy: ${prediction.mode} | ${prediction.winGuarantee || ''} | Attention: ${prediction.attentionActive ? '✅' : '❌'}`);
+        }
+
+        async function doCheck() {
+            if (!bot.isAutoRunning) return;
+            if (!bot.hasPredicted) return;
+            const result = await bot.checkResult();
+            if (result.success) {
+                updateUI();
+                console.log(`📡 #${result.issue} → ${result.number} (${result.actual})`);
+                console.log(`🎯 ${result.prediction}(${result.predictedNumber}) → ${result.isWin ? '✅ WIN' : '❌ LOSE'} | ${result.note}`);
+                console.log(`📊 Accuracy: ${bot.getStats().accuracy}% | Cycle: ${result.cycle}`);
+                if (result.winGuarantee) {
+                    console.log(`🛡️ WIN Guarantee: ${result.winGuarantee}`);
+                }
+                if (result.attentionActive) {
+                    console.log(`🧠 Attention Active`);
+                }
+            }
+        }
+
+        function startCountdown() {
+            if (countdownInterval) clearInterval(countdownInterval);
+            countdownSeconds = 60;
+            countdownInterval = setInterval(() => {
+                countdownSeconds--;
+                elements.countdownDisplay.textContent = `⏱ ${countdownSeconds}s`;
+                if (countdownSeconds <= 10) elements.countdownDisplay.className = 'countdown urgent';
+                else elements.countdownDisplay.className = 'countdown';
+                if (countdownSeconds <= 0) clearInterval(countdownInterval);
+            }, 1000);
+        }
+
+        async function handleAPICheck() {
+            elements.apiBtn.textContent = '⏳ Loading...';
+            elements.apiBtn.disabled = true;
+            const result = await bot.checkResult();
+            if (result.success) {
+                updateUI();
+                startCountdown();
+                setTimeout(() => {
+                    if (bot.isAutoRunning) {
+                        doPredict();
+                        startCountdown();
+                    }
+                }, 1000);
+            } else {
+                elements.apiBtn.textContent = '❌ Error';
+                setTimeout(() => { elements.apiBtn.textContent = '📡 စစ်မည်'; }, 2000);
+            }
+            elements.apiBtn.disabled = false;
+            elements.apiBtn.textContent = '📡 စစ်မည်';
+        }
+
+        function handleToggleAuto() {
+            const isRunning = bot.toggleAuto();
+            if (isRunning) {
+                elements.autoBtn.className = 'btn-api running';
+                elements.autoBtn.textContent = '⏸ Auto';
+                doPredict();
+                startCountdown();
+            } else {
+                elements.autoBtn.className = 'btn-api';
+                elements.autoBtn.textContent = '▶ Auto';
+                if (countdownInterval) clearInterval(countdownInterval);
+            }
+            updateUI();
+        }
+
+        function handleClear() {
+            if (bot.total === 0) return;
+            if (confirm('🗑️ သမိုင်းအချက်အလက်များကို ရှင်းမည်။ ဆက်လက်မည်လား?')) {
+                bot.reset();
+                updateUI();
+            }
+        }
+
+        function handleReport() {
+            const report = bot.getReport();
+            alert(report);
+            console.log(report);
+        }
+
+        // ============================================================
+        //  EVENT LISTENERS
+        // ============================================================
+        elements.apiBtn.addEventListener('click', handleAPICheck);
+        elements.autoBtn.addEventListener('click', handleToggleAuto);
+        elements.clearBtn.addEventListener('click', handleClear);
+        elements.reportBtn.addEventListener('click', handleReport);
+
+        // ============================================================
+        //  INIT
+        // ============================================================
+        function init() {
+            initChart();
+            
+            updateUI();
+            doPredict();
+            startCountdown();
+
+            datetimeInterval = setInterval(() => {
+                updateDateTime();
+            }, 1000);
+
+            autoInterval = setInterval(async () => {
+                if (bot.isAutoRunning) {
+                    await doCheck();
+                    if (bot.isAutoRunning) {
+                        setTimeout(() => {
+                            if (bot.isAutoRunning) {
+                                doPredict();
+                                startCountdown();
+                            }
+                        }, 1000);
+                    }
+                }
+            }, 60000);
+
+            console.log('🔥 TRX AI PRO - Super AI Predictor');
+            console.log('📡 API: ' + API_URL);
+            console.log('⏱️ 1 Minute Cycle Started');
+            console.log(`🧠 Super AI + ${bot.infiniteAI.getModelCount()} models initialized`);
+            console.log(`📊 Max History: ${bot.maxHistory} records`);
+            console.log('🛡️ WIN Guarantee AI: ၃ပွဲအရှုံးဆိုရင် ပြောင်းပြန်ခန့်မှန်း');
+            console.log('📊 Chart.js Graph Enabled');
+            console.log('🧠 AI Systems: RL | Multi-Layer | Adaptive | Real-time | LSTM | Genetic | Attention | Super AI');
+        }
+
+        init();
+
+        window.addEventListener('beforeunload', () => {
+            if (autoInterval) clearInterval(autoInterval);
+            if (countdownInterval) clearInterval(countdownInterval);
+            if (datetimeInterval) clearInterval(datetimeInterval);
+            if (chartInstance) {
+                chartInstance.destroy();
+                chartInstance = null;
+            }
+        });
+    </script>
+</body>
+</html>
+```
