@@ -1,0 +1,2 @@
+# lottery-bot
+trx-bot
